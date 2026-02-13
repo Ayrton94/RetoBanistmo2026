@@ -1,0 +1,46 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.1.14'
+}
+
+group = 'com.banistmo'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '4.1.14'
+    cucumberVersion = '7.15.0'
+    junitVersion = '5.10.2'
+    pdfboxVersion = '2.0.30'
+}
+
+dependencies {
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+
+    // Suite JUnit 5
+    testImplementation "org.junit.platform:junit-platform-suite-api:1.10.2"
+    testRuntimeOnly "org.junit.platform:junit-platform-suite-engine:1.10.2"
+
+    // Engine de Cucumber para JUnit 5
+    testRuntimeOnly "io.cucumber:cucumber-junit-platform-engine:${cucumberVersion}"
+
+    testImplementation "org.apache.pdfbox:pdfbox:${pdfboxVersion}"
+}
+
+test {
+    useJUnitPlatform()
+    systemProperties System.getProperties()
+}
+
+serenity {
+    reports = ["single-page-html"]
+}
